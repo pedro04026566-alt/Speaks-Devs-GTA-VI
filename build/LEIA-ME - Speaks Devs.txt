@@ -1,5 +1,5 @@
 ======================================================================
-  SPEAKS DEVS — BUILD OTIMIZADA GTA VI PC (Build v11 / Engine v9)
+  SPEAKS DEVS — BUILD OTIMIZADA GTA VI PC (Build v12 / Engine v9)
   Repositorio oficial: https://github.com/pedro04026566-alt/Speaks-Devs-GTA-VI
 ======================================================================
 
@@ -8,7 +8,7 @@ O QUE VEM NESTE PACOTE
 - SpeaksDevs.exe                  Launcher grafico Speaks Devs auto-adaptativo (zero dependencias)
 - Iniciar GTA 6 - Speaks Devs.bat Atalho rapido para abrir o launcher
 - jogar-direto-speaksdevs.bat     Inicializacao direta via linha de comando (sem UI)
-- victory-write-sites.txt         24 patches binarios de escritas redundantes (corta page faults)
+- victory-write-sites.txt         24 patches binarios limpos de escritas redundantes (zero warnings)
 - engine\victory.exe              Camada D3D12 VIctory Engine v9 (com FrameGen 2x + GI dinamica)
 - engine\D3D12Core.dll            DirectX 12 Agility SDK (tambem em engine\D3D12\)
 - engine\rt_safe_extra_hashes.txt Filtro seguro de 1.090 shaders RT pesados
@@ -16,6 +16,20 @@ O QUE VEM NESTE PACOTE
 
 (Nota: Este pacote contem APENAS a engine, o launcher Speaks Devs e as
  otimizacoes. Nao inclui arquivos do jogo, saves pessoais ou caches.)
+
+
+NOVIDADES DA BUILD v12 (PORT PC + ANTI-TDR/OOM)
+-----------------------------------------------
+- Criacao automatica de settings.xml PC na 1a execucao (AF 16x, VRS Off,
+  Motion Blur Off, CleanSharp e streaming 96 upgrades/frame ja no 1o boot)
+- Registro automatico de GPU Alto Desempenho no Windows (UserGpuPreferences)
+  para laptops e PCs com GPU integrada + dedicada
+- Motor v12: nucleo estavel (CARD_STEPS=1, RELAY=2, RELAY_COPY=1, JOIN=5,
+  StoreBeside) + anti-TDR/OOM (PRESSURE_FREE_MB=256/512, ROOM_PERCENT=90,
+  EARLY_TEXTURES_MS=20, STAGE_MS=35) e 24 write-sites limpos (zero avisos)
+- Controles GTA PC aprimorados: 19 atalhos sem conflito (inclui Alt Esq.,
+  B e T) com polling de 1 ms
+- Botao "Backup" no rodape do launcher para salvar copia datada dos saves
 
 
 COMO INSTALAR E USAR
@@ -28,7 +42,7 @@ COMO INSTALAR E USAR
    - Processador (nucleos fisicos e threads)
    - Memoria RAM disponivel e espaco livre em disco
    - Resolucao nativa e taxa de atualizacao (Hz) do seu monitor
-   ...e aplica o perfil ideal para o seu PC!
+   ...e aplica o perfil ideal + settings.xml PC automaticamente!
 4. Se o executavel do jogo nao aparecer automaticamente, clique em
    "Procurar..." e selecione "game_scarlett_master.exe".
 5. Clique em "INICIAR GTA 6".
@@ -36,12 +50,13 @@ COMO INSTALAR E USAR
 
 CONTROLES E DICAS RAPIDAS
 -------------------------
-- Teclado/Mouse GTA PC ativo no launcher (16 atalhos, polling 2 ms).
+- Teclado/Mouse GTA PC ativo no launcher (19 atalhos, polling 1 ms).
 - F3 : Liga / desliga o HUD de FPS e VRAM na tela a qualquer momento.
 - F8 : Pausa / retoma a traducao de teclado para controles Xbox.
 - Menor delay de resposta: se preferir resposta mais imediata nos controles
   no lugar de mais fluidez visual, desmarque "Gerador de Quadros 2x".
 - Trocou de placa/monitor? Clique em "Auto-Detectar PC" no topo do launcher.
+- Backup de saves com 1 clique no botao "Backup" no rodape do launcher.
 - Atualizacoes: clique no botao "GitHub" no rodape do launcher.
 
 ----------------------------------------------------------------------

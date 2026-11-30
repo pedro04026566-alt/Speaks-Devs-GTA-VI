@@ -21,5 +21,4 @@ victory-image-b99f876b74d4a77f.dll 35d3612
 victory-image-b99f876b74d4a77f.dll 5574dfa
 victory-image-b99f876b74d4a77f.dll 325bc86
 victory-image-b99f876b74d4a77f.dll 552d005
-victory-image-b99f876b74d4a77f.dll 4da9442
 victory-image-b99f876b74d4a77f.dll 4e336b7

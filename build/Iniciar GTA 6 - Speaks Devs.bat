@@ -15,7 +15,7 @@ if not exist "%GAME%" (
 )
 
 echo ======================================================================
-echo   SPEAKS DEVS - GTA VI PC (Build v11 / Engine v9)
+echo   SPEAKS DEVS - GTA VI PC (Build v12 / Engine v9)
 echo ======================================================================
 
 if /i "%~1"=="--check" (

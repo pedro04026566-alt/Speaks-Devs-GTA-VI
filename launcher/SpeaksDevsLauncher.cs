@@ -95,13 +95,13 @@ namespace VIctoryDevLauncher
             Rx6600SafeMode = true;
             WatchdogBypass = true;
             SwitchToConsoleOnLaunch = false;
-            ConfigVersion = 11;
+            ConfigVersion = 12;
             AutoAdaptPc = true;
             HardwareSignature = "";
             LevelsOnDemand = false;
             TextureFavorReused = false;
             TextureKeepMode = 2;
-            TextureRoomPercent = 92;
+            TextureRoomPercent = 90;
             PcCleanSharpness = true;
             PcAniso = 16;
             PcWorldQuality = 0;
@@ -123,7 +123,7 @@ namespace VIctoryDevLauncher
             PcDisplayMode = "";
             PcControlsRemap = true;
             CardBuffersMb = 896;
-            PressureFreeMb = 192;
+            PressureFreeMb = 256;
             WideThreads = 4;
             ExtraTitleArgs = "";
             ExtraEnvLines = "";
@@ -191,7 +191,7 @@ namespace VIctoryDevLauncher
         public static void ApplyHardwareProfile(LauncherConfig c, HardwareInfo hw, bool preserveCustomPaths)
         {
             if (c == null || hw == null) return;
-            c.ConfigVersion = 11;
+            c.ConfigVersion = 12;
             c.HardwareSignature = hw.Signature;
             c.PcDisplayMode = hw.NativeMode;
             c.PcCleanSharpness = true;
@@ -236,7 +236,7 @@ namespace VIctoryDevLauncher
                 c.TextureMax = 1024;
                 c.LevelsOnDemand = false;
                 c.TextureKeepMode = 2; // VICTORY_TEXTURE_KEEP=1 prevents 2.5s texture thrashing on 6-8 GB cards
-                c.TextureRoomPercent = 92;
+                c.TextureRoomPercent = 90; // 90% leaves headroom to avoid VRAM pressure / TDR on 8 GB GPUs
                 c.CardBuffersMb = 896;
                 c.PcAniso = (hw.VramMb >= 7500) ? 16 : 8;
                 c.PcWaterSsr = false;
@@ -250,7 +250,7 @@ namespace VIctoryDevLauncher
                 c.TextureMax = (hw.VramMb >= 3800) ? 768 : 512;
                 c.LevelsOnDemand = false;
                 c.TextureKeepMode = 2;
-                c.TextureRoomPercent = 88;
+                c.TextureRoomPercent = 86;
                 c.CardBuffersMb = 512;
                 c.PcAniso = 4;
                 c.PcWaterSsr = false;
@@ -261,16 +261,16 @@ namespace VIctoryDevLauncher
             // CPU core/thread adaptation (avoids oversubscribing title recording threads)
             c.WideThreads = Math.Max(2, Math.Min(6, hw.PhysicalCores / 2));
 
-            // System RAM adaptation
+            // System RAM adaptation (256 MiB / 512 MiB clear prevents 51 MiB OOM/TDR spikes without staying stuck in pressure)
             if (hw.TotalRamGb <= 10.5)
             {
                 c.PcRamRelief = true;
-                c.PressureFreeMb = 192;
+                c.PressureFreeMb = 256;
             }
             else if (hw.TotalRamGb <= 20.5)
             {
                 c.PcRamRelief = true;
-                c.PressureFreeMb = 192;
+                c.PressureFreeMb = 256;
             }
             else
             {
@@ -703,6 +703,9 @@ namespace VIctoryDevLauncher
             new KeyBind(0x47, 0x59, false, false), // G          -> Y     (Xbox Y / Entrar ou sair de veiculo)
             new KeyBind(0x56, 0x09, false, false), // V          -> Tab   (Xbox View / Camera / Mapa)
             new KeyBind(0x4D, 0x1B, false, false), // M          -> Esc   (Xbox Menu / Pausa)
+            new KeyBind(0xA4, 0x28, false, true),  // Left Alt   -> Down  (D-Pad Baixo / Trocar personagem / Zoom)
+            new KeyBind(0x42, 0x48, false, false), // B          -> H     (Xbox R3 / Olhar atras / Apontar)
+            new KeyBind(0x54, 0x26, false, true),  // T          -> Up    (D-Pad Cima / Celular / Menu rapido)
             new KeyBind(0x31, 0x26, false, true),  // 1          -> Up    (D-Pad Cima / Celular)
             new KeyBind(0x32, 0x28, false, true),  // 2          -> Down  (D-Pad Baixo / Zoom / Personagem)
             new KeyBind(0x33, 0x25, false, true),  // 3          -> Left  (D-Pad Esq. / Radio / Arma)
@@ -724,7 +727,7 @@ namespace VIctoryDevLauncher
                 if (Binds[i].SrcVk <= 0 || Binds[i].DstVk == 0) return false;
                 if (!seenSrc.Add(Binds[i].SrcVk)) return false;
             }
-            return Binds.Length == 16;
+            return Binds.Length == 19;
         }
 
         private volatile bool _running;
@@ -870,7 +873,7 @@ namespace VIctoryDevLauncher
                                 SendKey(Binds[i].DstVk, srcDown, Binds[i].Extended);
                             }
                         }
-                        System.Threading.Thread.Sleep(2);
+                        System.Threading.Thread.Sleep(1);
                     }
                     catch
                     {
@@ -898,7 +901,7 @@ namespace VIctoryDevLauncher
         {
             new PresetInfo(
                 "PC Mundo Aberto Nítido  |  720p (0.6667) → Monitor Nativo (CAS 0.45, GI Dinâmica 0.90 — Recomendado)",
-                "Escala 0.6667 (1280×720 interno → resolução nativa) + CAS 0.45 + AF 16× + Mip -0.55 + GI Dinâmica 0.90 (sem paredes pretas) + Engine Turbo (DMA Copy, Write-Sites & StoreBeside).",
+                "Escala 0.6667 (1280×720 interno → resolução nativa) + CAS 0.45 + AF 16× + Mip -0.55 + GI Dinâmica 0.90 + Motor v12 (DMA Copy, StoreBeside, Anti-OOM & Write-Sites limpos).",
                 "1440x900", "0.6667", "0.45", "1"),
             new PresetInfo(
                 "PC +FPS Estável  |  0.625 (675p HD+) → Monitor Nativo (CAS 0.48, +Fôlego GPU/VRAM)",
@@ -1295,7 +1298,7 @@ namespace VIctoryDevLauncher
             });
             _txtHeaderSub = new TextBlock
             {
-                Text = "Build v11  •  Auto-PC  •  " + _hw.FullSummary,
+                Text = "Build v12  •  Auto-PC  •  " + _hw.FullSummary,
                 FontSize = 11.5,
                 Foreground = BrushHex("#8B949E"),
                 TextTrimming = TextTrimming.CharacterEllipsis
@@ -1350,7 +1353,11 @@ namespace VIctoryDevLauncher
 
             StackPanel quickLinks = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
             Button bSaves = CreateGhostButton("Saves");
+            bSaves.ToolTip = "Abrir pasta de Saves e Configurações do GTA 6";
             bSaves.Click += delegate { OpenFolder(_cfg.DataDir); };
+            Button bBackupSaves = CreateGhostButton("Backup");
+            bBackupSaves.ToolTip = "Criar backup datado da pasta de Saves do GTA 6";
+            bBackupSaves.Click += delegate { BackupSavesNow(); };
             Button bLogs = CreateGhostButton("Logs");
             bLogs.Click += delegate { OpenFolder(_logsDir); };
             Button bCache = CreateGhostButton("Cache");
@@ -1364,6 +1371,7 @@ namespace VIctoryDevLauncher
                 try { Process.Start(new ProcessStartInfo("https://github.com/pedro04026566-alt/Speaks-Devs-GTA-VI") { UseShellExecute = true }); } catch { }
             };
             quickLinks.Children.Add(bSaves);
+            quickLinks.Children.Add(bBackupSaves);
             quickLinks.Children.Add(bLogs);
             quickLinks.Children.Add(bCache);
             quickLinks.Children.Add(bCopyCmd);
@@ -1376,9 +1384,11 @@ namespace VIctoryDevLauncher
             {
                 Text = "Pronto para iniciar",
                 Foreground = BrushHex("#8B949E"),
-                FontSize = 12.5,
+                FontSize = 12,
+                MaxWidth = 260,
+                TextTrimming = TextTrimming.CharacterEllipsis,
                 VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(0, 0, 14, 0)
+                Margin = new Thickness(0, 0, 12, 0)
             };
             rightFooter.Children.Add(_txtStatus);
 
@@ -1525,9 +1535,9 @@ namespace VIctoryDevLauncher
 
             // CARD 2: LOW LATENCY, RAM RELIEF, SNAPSHOT CACHE & CPU+GPU
             StackPanel cpuPanel = new StackPanel();
-            _chkPcLowLatency = MakeCheckBox("Modo Baixo Delay PC (VSync 0 + TripleBuffer Off + Alvo 60/Monitor + Polling Controles 2 ms)");
+            _chkPcLowLatency = MakeCheckBox("Modo Baixo Delay PC (VSync 0 + TripleBuffer Off + Alvo 60/Monitor + GPU Alto Desempenho + Polling 1 ms)");
             _chkPcKeepSnapshots = MakeCheckBox("Cache Fixo de Snapshots (VICTORY_KEEP_SNAPSHOTS=1 — desativa RELAY=2; deixe DESMARCADO para +FPS)");
-            _chkPcRamRelief = MakeCheckBox("Modo Alívio de RAM <=16 GB (DStorage Direct + RAM 48 MB + Pool 256 + InPlace Off)");
+            _chkPcRamRelief = MakeCheckBox("Modo Alívio de RAM <=16 GB (DStorage Direct + RAM 48 MB + Pool 256 + PressFree 256 MB + InPlace Off)");
             _chkMouseLook = MakeCheckBox("Mouse Look Nativo no PC (VICTORY_MOUSE_LOOK=1 — movimenta câmera pelo mouse)");
             cpuPanel.Children.Add(_chkPcLowLatency);
             cpuPanel.Children.Add(_chkPcKeepSnapshots);
@@ -1612,7 +1622,7 @@ namespace VIctoryDevLauncher
 
             // CARD 3: CONTROLS TRANSLATED FROM XBOX TO PC
             StackPanel ctrlPanel = new StackPanel();
-            _chkPcControlsRemap = MakeCheckBox("Ativar Tradução Completa GTA PC — 2 ms (Mouse Esq/Dir/Meio/Laterais, Shift, Espaço, Ctrl, R, G, V, M, 1–4 D-Pad — F8 pausa)");
+            _chkPcControlsRemap = MakeCheckBox("Ativar Tradução Completa GTA PC — 1 ms (Mouse Esq/Dir/Meio/Laterais, Shift, Espaço, Ctrl, Alt, R, G, B, T, V, M, 1–4 — F8 pausa)");
             ctrlPanel.Children.Add(_chkPcControlsRemap);
             ctrlPanel.Children.Add(new TextBlock
             {
@@ -1640,16 +1650,16 @@ namespace VIctoryDevLauncher
 
             StackPanel colR = new StackPanel();
             AddControlMappingRow(colR, "Q / E", "LB / RB (Roda de armas / Cobertura)");
+            AddControlMappingRow(colR, "Alt Esq. / T / B", "Personagem/Zoom (↓)  •  Celular (↑)  •  Olhar atrás (H)");
             AddControlMappingRow(colR, "F / H", "Pressionar L3 / R3 (Agachar / Olhar atrás)");
             AddControlMappingRow(colR, "V  ou  Tab", "View (Trocar câmera / Mapa)");
             AddControlMappingRow(colR, "M  ou  Esc", "Menu (Pausa)  •  F8 pausa/reativa tradução");
-            AddControlMappingRow(colR, "1 / 2 / 3 / 4", "D-Pad ↑ ↓ ← → (Celular / Zoom / Rádio / Farol)");
-            AddControlMappingRow(colR, "Setas ↑ ↓ ← →", "D-Pad nativo (funciona sempre)");
+            AddControlMappingRow(colR, "1–4  ou  Setas", "D-Pad ↑ ↓ ← → (Celular / Zoom / Rádio / Farol)");
             Grid.SetColumn(colR, 2);
             keyGrid.Children.Add(colR);
 
             ctrlPanel.Children.Add(keyGrid);
-            stack.Children.Add(WrapCard("3. Controles Traduzidos (Xbox Console → Teclado & Mouse GTA PC — 16 Atalhos)", ctrlPanel));
+            stack.Children.Add(WrapCard("3. Controles Traduzidos (Xbox Console → Teclado & Mouse GTA PC — 19 Atalhos)", ctrlPanel));
 
             sv.Content = stack;
             tab.Content = sv;
@@ -1796,14 +1806,234 @@ namespace VIctoryDevLauncher
             }
         }
 
+        private const string DefaultSettingsXmlTemplate =
+@"<?xml version=""1.0"" encoding=""UTF-8""?>
+
+<rage__fwSystemSettingsCollection>
+  <versionMajor value=""6"" />
+  <versionMinor value=""0"" />
+  <graphics>
+    <versionMajor value=""6"" />
+    <versionMinor value=""0"" />
+    <hdr value=""false"" />
+    <hdrIntensity value=""50"" />
+    <hdrPeakBrightnessUIDefaultNits value=""600"" />
+    <hdrPeakBrightnessGameDefaultNits value=""1000"" />
+    <hdrPeakBrightnessManuallyChanged value=""false"" />
+    <hdrPeakBrightness value=""1000"" />
+    <hdrBlackLevels value=""50"" />
+    <hdrFilmicMode value=""true"" />
+    <gamma value=""20"" />
+    <anisotropicFiltering value=""16"" />
+    <desiredFPS value=""60"" />
+    <fsrQuality value=""0"" />
+    <graphicsQualityPreset value=""0.000000"" />
+  </graphics>
+  <advancedGraphics>
+    <versionMajor value=""6"" />
+    <versionMinor value=""0"" />
+    <asyncComputeEnabled value=""true"" />
+    <damageModelsEnabled value=""false"" />
+    <decorationResolutionShift value=""1"" />
+    <directionalScreenSpaceShadowQuality value=""0.000000"" />
+    <fsrSharpen value=""0.000000"" />
+    <grassLod value=""0.200000"" />
+    <lodScale value=""0.720000"" />
+    <texLodScale_Global value=""1.000000"" />
+    <texLodScale_Mat_High value=""0.250000"" />
+    <texLodScale_Mat_Med value=""0.500000"" />
+    <texLodScale_Mat_Low value=""1.000000"" />
+    <texLodScale_Buildings value=""1.000000"" />
+    <texLodScale_Objects value=""1.000000"" />
+    <texLodScale_HD value=""1.000000"" />
+    <texLodScale_OrphanHD value=""1.000000"" />
+    <texLodScale_LOD value=""2.000000"" />
+    <texLodScale_SLOD1 value=""4.000000"" />
+    <texLodScale_SLOD2 value=""8.000000"" />
+    <texLodScale_SLOD3 value=""16.000000"" />
+    <texLodScale_SLOD4 value=""32.000000"" />
+    <smallCullThreshold value=""2.200000"" />
+    <maxTexUpgradesPerFrame value=""96"" />
+    <lensFlaresScreenResDivExponent value=""2"" />
+    <motionBlur value=""false"" />
+    <motionBlurLimit value=""16.000000"" />
+    <motionBlurScale value=""1.000000"" />
+    <rtLODLightShadows value=""false"" />
+    <rtDynamicShadows value=""false"" />
+    <shadowAlphaTintedShadows value=""false"" />
+    <shadowLongShadows value=""false"" />
+    <shadowParticleShadows value=""false"" />
+    <sharpenEnabled value=""false"" />
+    <sharpenIntensity value=""0.000000"" />
+    <ssroSampleCount value=""1"" />
+    <transferQueuesEnabled value=""true"" />
+    <treeTessellationEnabled value=""false"" />
+    <vehicleLodBias value=""0.350000"" />
+    <vehicleHDCount value=""0"" />
+    <volumetricsRaymarchResolutionUnclamped value=""false"" />
+    <waterReflectionResX value=""128"" />
+    <waterReflectionResY value=""64"" />
+    <waterReflectionSSR value=""false"" />
+    <worldHeightShadowQuality value=""0.000000"" />
+    <mapMSAA value=""false"" />
+    <vrsEnabled value=""false"" />
+    <manualMipBias value=""-0.550000"" />
+  </advancedGraphics>
+  <video>
+    <versionMajor value=""6"" />
+    <versionMinor value=""0"" />
+    <uiOverlay value=""false"" />
+    <uiResolution>
+      <width value=""1440"" />
+      <height value=""900"" />
+    </uiResolution>
+    <adapterIndex value=""0"" />
+    <outputIndex value=""0"" />
+    <refreshRate>
+      <numerator value=""60"" />
+      <denominator value=""1"" />
+    </refreshRate>
+    <resolutionFullscreen>
+      <width value=""1440"" />
+      <height value=""900"" />
+    </resolutionFullscreen>
+    <tripleBuffered value=""false"" />
+    <frameRateLimit value=""60"" />
+    <vSync value=""0"" />
+  </video>
+  <videoCardDescription>Xbox Series S</videoCardDescription>
+  <ai>
+    <versionMajor value=""6"" />
+    <versionMinor value=""0"" />
+  </ai>
+  <audio>
+    <versionMajor value=""6"" />
+    <versionMinor value=""0"" />
+    <lowFrequencySoundUpdate value=""false"" />
+  </audio>
+  <population>
+    <versionMajor value=""6"" />
+    <versionMinor value=""0"" />
+  </population>
+  <physics>
+    <versionMajor value=""6"" />
+    <versionMinor value=""0"" />
+  </physics>
+</rage__fwSystemSettingsCollection>";
+
+        private bool EnsureSettingsXmlExists(string xmlPath)
+        {
+            if (string.IsNullOrEmpty(xmlPath)) return false;
+            if (File.Exists(xmlPath)) return true;
+            if (LauncherConfig.HasVictoryRootAncestor(xmlPath)) return false;
+            try
+            {
+                string dir = Path.GetDirectoryName(xmlPath);
+                if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+                File.WriteAllText(xmlPath, DefaultSettingsXmlTemplate, new UTF8Encoding(false));
+                return File.Exists(xmlPath);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static bool EnsureWindowsHighPerfGpu(string engineExe)
+        {
+            if (string.IsNullOrEmpty(engineExe)) return false;
+            try
+            {
+                string full = Path.GetFullPath(engineExe);
+                if (!File.Exists(full)) return false;
+                using (Microsoft.Win32.RegistryKey key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\DirectX\UserGpuPreferences"))
+                {
+                    if (key == null) return false;
+                    object cur = key.GetValue(full);
+                    if (cur == null || !string.Equals(cur.ToString(), "GpuPreference=2;", StringComparison.OrdinalIgnoreCase))
+                    {
+                        key.SetValue(full, "GpuPreference=2;", Microsoft.Win32.RegistryValueKind.String);
+                    }
+                    return true;
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static int CopyDirectoryRecursive(string srcDir, string dstDir)
+        {
+            Directory.CreateDirectory(dstDir);
+            int copied = 0;
+            string[] files = Directory.GetFiles(srcDir);
+            for (int i = 0; i < files.Length; i++)
+            {
+                File.Copy(files[i], Path.Combine(dstDir, Path.GetFileName(files[i])), true);
+                copied++;
+            }
+            string[] dirs = Directory.GetDirectories(srcDir);
+            for (int i = 0; i < dirs.Length; i++)
+            {
+                copied += CopyDirectoryRecursive(dirs[i], Path.Combine(dstDir, Path.GetFileName(dirs[i])));
+            }
+            return copied;
+        }
+
+        private void BackupSavesNow()
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(_cfg.DataDir))
+                {
+                    _txtStatus.Text = "Pasta de Saves não configurada.";
+                    return;
+                }
+                string savesDir = Path.Combine(_cfg.DataDir, "7952987A", "saves");
+                if (!Directory.Exists(savesDir) || Directory.GetFiles(savesDir, "*", SearchOption.AllDirectories).Length == 0)
+                {
+                    _txtStatus.Text = "Nenhum save encontrado para backup.";
+                    MessageBox.Show("Ainda não há arquivos de save em:\n" + savesDir, "Backup de Saves", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                string parentBase = Path.GetDirectoryName(Path.GetFullPath(_cfg.DataDir));
+                if (string.IsNullOrEmpty(parentBase)) parentBase = _appDir;
+                string stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
+                string dstDir = Path.Combine(parentBase, "saves-backup-" + stamp);
+                int count = CopyDirectoryRecursive(savesDir, dstDir);
+                _txtStatus.Text = string.Format("Backup salvo ({0} arquivos): saves-backup-{1}", count, stamp);
+                AppendLogLine("[Speaks Devs] Backup de saves criado em: " + dstDir + " (" + count + " arquivos)");
+                MessageBoxResult open = MessageBox.Show(
+                    string.Format("Backup criado com sucesso ({0} arquivos)!\n\nLocal:\n{1}\n\nDeseja abrir a pasta do backup agora?", count, dstDir),
+                    "Backup de Saves — Speaks Devs",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Information);
+                if (open == MessageBoxResult.Yes)
+                {
+                    OpenFolder(dstDir);
+                }
+            }
+            catch (Exception ex)
+            {
+                _txtStatus.Text = "Falha no backup de saves.";
+                MessageBox.Show("Erro ao criar backup dos saves:\n" + ex.Message, "Backup de Saves", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
         private bool ApplyPcSettingsToXml(bool silent)
         {
             string xmlPath = GetSettingsXmlPath();
+            bool createdFresh = false;
+            if (!string.IsNullOrEmpty(xmlPath) && !File.Exists(xmlPath))
+            {
+                createdFresh = EnsureSettingsXmlExists(xmlPath);
+            }
             if (string.IsNullOrEmpty(xmlPath) || !File.Exists(xmlPath))
             {
                 if (_txtSettingsXmlStatus != null)
                 {
-                    _txtSettingsXmlStatus.Text = "settings.xml ainda não existe na pasta de Saves — será criado na 1ª execução.";
+                    _txtSettingsXmlStatus.Text = "Não foi possível preparar settings.xml na pasta de Saves.";
                     _txtSettingsXmlStatus.Foreground = BrushHex("#F59E0B");
                 }
                 return false;
@@ -1904,8 +2134,8 @@ namespace VIctoryDevLauncher
                 File.WriteAllText(xmlPath, xml, new UTF8Encoding(false));
                 if (_txtSettingsXmlStatus != null)
                 {
-                    _txtSettingsXmlStatus.Text = string.Format("✓ settings.xml PC atualizado ({0:HH:mm:ss}): {1}×{2}, AF {3}x, VRS={4}, VSync {5}, Async={6}",
-                        DateTime.Now, dw, dh, _cfg.PcAniso, _cfg.PcVrsRdna2 ? "On" : "Off", _cfg.PcLowLatency ? 0 : 2, _cfg.PcAsyncCompute ? "On" : "Off");
+                    _txtSettingsXmlStatus.Text = string.Format("✓ settings.xml PC {0} ({1:HH:mm:ss}): {2}×{3}, AF {4}x, VRS={5}, VSync {6}, Async={7}",
+                        createdFresh ? "criado" : "atualizado", DateTime.Now, dw, dh, _cfg.PcAniso, _cfg.PcVrsRdna2 ? "On" : "Off", _cfg.PcLowLatency ? 0 : 2, _cfg.PcAsyncCompute ? "On" : "Off");
                     _txtSettingsXmlStatus.Foreground = BrushHex("#22C55E");
                 }
                 return true;
@@ -2030,7 +2260,7 @@ namespace VIctoryDevLauncher
             _chkPanel = MakeCheckBox("Mostrar HUD de FPS / VRAM na tela");
             _chkFrameGen = MakeCheckBox("Gerador de Quadros 2× (VICTORY_FRAMEGEN)");
             _chkAntiStutter = MakeCheckBox("Streaming & Anti-Stutter (RECHECK_SOON=0, LAND_SKIP=1, PIPE_WAIT=150)");
-            _chkRxSafe = MakeCheckBox("Motor Turbo Seguro GPU (DMA RELAY_COPY=1 + JOIN=5 + StoreBeside + WriteSites)");
+            _chkRxSafe = MakeCheckBox("Motor Turbo Seguro GPU v12 (DMA RELAY_COPY=1 + JOIN=5 + StoreBeside + WriteSites + Anti-OOM)");
             _chkNoWatchdog = MakeCheckBox("Desativar Watchdog 30s da RAGE (NO_WATCHDOG + POKE)");
             _chkAutoConsole = MakeCheckBox("Abrir aba de Console ao iniciar");
             _chkAutoAdaptPc = MakeCheckBox("Auto-adaptar ao PC automaticamente se o hardware/monitor mudar");
@@ -2459,7 +2689,7 @@ namespace VIctoryDevLauncher
             _cfg.StreamCacheDir = _txtStreamDir.Text.Trim();
 
             _cfg.CardBuffersMb = ParseIntOr(_txtCardBufMb.Text, 896, 256, 8192);
-            _cfg.PressureFreeMb = ParseIntOr(_txtPressFreeMb.Text, 192, 128, 8192);
+            _cfg.PressureFreeMb = ParseIntOr(_txtPressFreeMb.Text, 256, 128, 8192);
             _cfg.WideThreads = ParseIntOr(_txtWideThreads.Text, Math.Max(2, Math.Min(6, _hw.PhysicalCores / 2)), 1, 24);
             _cfg.ExtraTitleArgs = _txtExtraArgs.Text.Trim();
             _cfg.ExtraEnvLines = _txtExtraEnv.Text;
@@ -2577,7 +2807,7 @@ namespace VIctoryDevLauncher
             }
             string inplaceMb = (_hw.TotalRamGb <= 10.5) ? "384" : (_cfg.PcRamRelief ? "512" : "1536");
             string stageMb = (_hw.VramMb >= 10500) ? "512" : (_hw.VramMb >= 5500 ? "384" : "192");
-            string roomPct = Math.Max(80, Math.Min(96, _cfg.TextureRoomPercent > 0 ? _cfg.TextureRoomPercent : 92)).ToString(CultureInfo.InvariantCulture);
+            string roomPct = Math.Max(80, Math.Min(96, _cfg.TextureRoomPercent > 0 ? _cfg.TextureRoomPercent : 90)).ToString(CultureInfo.InvariantCulture);
 
             env["VICTORY_SNAPSHOT_POOL"] = (_hw.TotalRamGb <= 10.5) ? "128" : (_cfg.PcRamRelief ? "256" : "512");
             env["VICTORY_CARD_REHASH_RUNS"] = "1";
@@ -2608,12 +2838,12 @@ namespace VIctoryDevLauncher
             env["VICTORY_PRESSURE_FREE_MB"] = _cfg.PressureFreeMb.ToString(CultureInfo.InvariantCulture);
             env["VICTORY_RIPE_BLOCKS"] = "4";
             env["VICTORY_SHOW_AFTER"] = "1";
-            env["VICTORY_EARLY_TEXTURES_MS"] = (_hw.VramMb >= 10500) ? "20" : "16";
+            env["VICTORY_EARLY_TEXTURES_MS"] = (_hw.VramMb >= 10500) ? "24" : "20";
             env["VICTORY_BAKE_TEXTURES_MS"] = "1500";
             env["VICTORY_TEXTURE_FAVOR_REUSED"] = _cfg.TextureFavorReused ? "1" : "0";
             env["VICTORY_TEXTURE_ROOM_PERCENT"] = roomPct;
             env["VICTORY_TEXTURE_STAGE_MB"] = stageMb;
-            env["VICTORY_TEXTURE_STAGE_MS"] = "40";
+            env["VICTORY_TEXTURE_STAGE_MS"] = "35";
 
             if (_cfg.TextureKeepMode == 0) env["VICTORY_TEXTURE_KEEP"] = "0";
             else if (_cfg.TextureKeepMode == 2) env["VICTORY_TEXTURE_KEEP"] = "1";
@@ -2812,7 +3042,7 @@ namespace VIctoryDevLauncher
             {
                 string safeBase = Directory.Exists(@"C:\GTA6-game")
                     ? @"C:\GTA6-game"
-                    : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VIctory-RX6600-Launcher", "data");
+                    : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SpeaksDevs-VIctory", "data");
                 if (LauncherConfig.HasVictoryRootAncestor(_cfg.DataDir)) _cfg.DataDir = Path.Combine(safeBase, "victory-data");
                 if (LauncherConfig.HasVictoryRootAncestor(_cfg.CacheDir)) _cfg.CacheDir = Path.Combine(safeBase, "victory-cache-v9");
                 if (LauncherConfig.HasVictoryRootAncestor(_cfg.StreamCacheDir)) _cfg.StreamCacheDir = Path.Combine(safeBase, "victory-stream-cache");
@@ -2836,6 +3066,8 @@ namespace VIctoryDevLauncher
                 return;
             }
 
+            bool highPerfGpuSet = EnsureWindowsHighPerfGpu(_cfg.EngineExe);
+
             string arguments;
             Dictionary<string, string> env = BuildEnvironment(out arguments);
 
@@ -2853,8 +3085,8 @@ namespace VIctoryDevLauncher
                 _txtConsole.Clear();
 
                 AppendLogLine("======================================================================");
-                AppendLogLine(string.Format("[Speaks Devs] Iniciando Speaks Devs Build v11 (Engine v9) em {0:yyyy-MM-dd HH:mm:ss}", DateTime.Now));
-                AppendLogLine("[Speaks Devs] Engine : " + _cfg.EngineExe);
+                AppendLogLine(string.Format("[Speaks Devs] Iniciando Speaks Devs Build v12 (Engine v9) em {0:yyyy-MM-dd HH:mm:ss}", DateTime.Now));
+                AppendLogLine("[Speaks Devs] Engine : " + _cfg.EngineExe + (highPerfGpuSet ? "  (Windows GPU Alto Desempenho: OK)" : ""));
                 AppendLogLine("[Speaks Devs] Args   : " + arguments);
                 AppendLogLine("[Speaks Devs] Log    : " + _currentLogFile);
                 AppendLogLine("======================================================================");
@@ -2888,12 +3120,12 @@ namespace VIctoryDevLauncher
                 _gameProc.BeginErrorReadLine();
                 if (_cfg.PcBorderless && _cfg.FrameGen)
                 {
-                    AppendLogLine("[Launcher] AVISO: Tela Sem Bordas ignorada automaticamente porque causa erro 0x80070057 com FrameGen ativo.");
+                    AppendLogLine("[Speaks Devs] AVISO: Tela Sem Bordas ignorada automaticamente porque causa erro 0x80070057 com FrameGen ativo.");
                 }
                 if (_cfg.PcControlsRemap)
                 {
                     _keyMapper.Start(_gameProc.Id);
-                    AppendLogLine(string.Format("[Launcher] Tradução de controles GTA PC ativada ({0} atalhos, polling 2 ms, F8=pausar/retomar).", PcKeyMapper.BindCount));
+                    AppendLogLine(string.Format("[Speaks Devs] Tradução de controles GTA PC ativada ({0} atalhos, polling 1 ms, F8=pausar/retomar).", PcKeyMapper.BindCount));
                 }
 
                 SetRunningUiState(true);
@@ -3066,7 +3298,8 @@ namespace VIctoryDevLauncher
         {
             return line.IndexOf(" WARN", StringComparison.OrdinalIgnoreCase) >= 0
                 || line.IndexOf(" ERROR", StringComparison.OrdinalIgnoreCase) >= 0
-                || line.IndexOf("[Launcher]", StringComparison.OrdinalIgnoreCase) >= 0;
+                || line.IndexOf("[Launcher]", StringComparison.OrdinalIgnoreCase) >= 0
+                || line.IndexOf("[Speaks Devs]", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         private void SetRunningUiState(bool running)
@@ -3121,7 +3354,7 @@ namespace VIctoryDevLauncher
             _hw = HardwareProbe.Detect(true);
             Title = "Speaks Devs  •  GTA VI PC (" + _hw.ShortLabel + ")";
             if (_txtHeaderSub != null)
-                _txtHeaderSub.Text = "Build v11  •  Auto-PC  •  " + _hw.FullSummary;
+                _txtHeaderSub.Text = "Build v12  •  Auto-PC  •  " + _hw.FullSummary;
             if (_txtPcHwSummary != null)
                 _txtPcHwSummary.Text = "Hardware detectado: " + _hw.FullSummary;
 
@@ -3397,7 +3630,7 @@ namespace VIctoryDevLauncher
                     loaded.PcDisplayMode = "1440x900";
                     loaded.PcControlsRemap = true;
                 }
-                if (loaded.ConfigVersion < 11)
+                if (loaded.ConfigVersion < 12)
                 {
                     loaded.AutoAdaptPc = true;
                     if (!string.IsNullOrEmpty(defaults.RtSkipFile) && File.Exists(defaults.RtSkipFile))
@@ -3411,7 +3644,7 @@ namespace VIctoryDevLauncher
                     LauncherConfig.ApplyHardwareProfile(loaded, _hw, true);
                 }
                 if (string.IsNullOrEmpty(loaded.PcDisplayMode)) loaded.PcDisplayMode = _hw.NativeMode;
-                if (loaded.TextureRoomPercent < 50 || loaded.TextureRoomPercent > 97) loaded.TextureRoomPercent = 92;
+                if (loaded.TextureRoomPercent < 50 || loaded.TextureRoomPercent > 97) loaded.TextureRoomPercent = 90;
                 loaded.MouseSens = ParseSensOr(loaded.MouseSens);
                 return loaded;
             }
@@ -3663,8 +3896,8 @@ namespace VIctoryDevLauncher
         private static Button CreateGhostButton(string text)
         {
             Button btn = CreateSecondaryButton(text);
-            btn.Margin = new Thickness(0, 0, 8, 0);
-            btn.Padding = new Thickness(10, 6, 10, 6);
+            btn.Margin = new Thickness(0, 0, 6, 0);
+            btn.Padding = new Thickness(9, 6, 9, 6);
             return btn;
         }
 
@@ -3732,22 +3965,23 @@ namespace VIctoryDevLauncher
             PullConfigFromControls();
             SaveConfig();
             bool xmlUpdated = ApplyPcSettingsToXml(true);
+            bool highPerfGpu = EnsureWindowsHighPerfGpu(_cfg.EngineExe);
             string args;
             Dictionary<string, string> env = BuildEnvironment(out args);
             string xmlPath = GetSettingsXmlPath();
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELFTEST_OK");
             sb.AppendLine("Hardware=" + _hw.FullSummary + " | AutoAdapt=" + _cfg.AutoAdaptPc);
-            sb.AppendLine("ConfigVersion=" + _cfg.ConfigVersion + " InplaceMb=" + (env.ContainsKey("VICTORY_INPLACE_MB") ? env["VICTORY_INPLACE_MB"] : "0") + " PressFreeMb=" + _cfg.PressureFreeMb);
+            sb.AppendLine("ConfigVersion=" + _cfg.ConfigVersion + " InplaceMb=" + (env.ContainsKey("VICTORY_INPLACE_MB") ? env["VICTORY_INPLACE_MB"] : "0") + " PressFreeMb=" + _cfg.PressureFreeMb + " HighPerfGpu=" + highPerfGpu);
             sb.AppendLine("EngineExe=" + _cfg.EngineExe + " (exists=" + File.Exists(_cfg.EngineExe) + ")");
             sb.AppendLine("RtSkipFile=" + _cfg.RtSkipFile + " (exists=" + File.Exists(_cfg.RtSkipFile) + ")");
             sb.AppendLine("GameExe=" + _cfg.GameExe + " (exists=" + File.Exists(_cfg.GameExe) + ")");
             sb.AppendLine("SettingsXml=" + xmlPath + " (exists=" + File.Exists(xmlPath) + ", updated=" + xmlUpdated + ")");
             sb.AppendLine("PresetIndex=" + _cfg.PresetIndex + " RenderScale=" + env["VICTORY_RENDER_SCALE"] + " Sharpen=" + env["VICTORY_SHARPEN"] + " TexMax=" + _cfg.TextureMax + " FrameGen=" + _cfg.FrameGen + " CardBufMb=" + _cfg.CardBuffersMb);
             sb.AppendLine("PcPort=CleanSharp:" + _cfg.PcCleanSharpness + ",AF:" + _cfg.PcAniso + "x,World:" + _cfg.PcWorldQuality + ",IndoorLight:" + _cfg.PcIndoorLightMode + ",Ambient:" + env["VICTORY_AMBIENT"] + ",VRS:" + _cfg.PcVrsRdna2 + ",LowLatency:" + _cfg.PcLowLatency + ",KeepSnap:" + _cfg.PcKeepSnapshots + ",RamRelief:" + _cfg.PcRamRelief + ",Async:" + _cfg.PcAsyncCompute + ",Disp:" + _cfg.PcDisplayMode + ",Borderless:" + _cfg.PcBorderless + ",Remap:" + _cfg.PcControlsRemap + ",CpuProf:" + _cfg.CpuThreadProfile + ",CpuBufOffload:" + _cfg.CpuBufferOffload + ",MouseLook:" + _cfg.MouseLook);
-            sb.AppendLine("TexChecks=FavReused:" + env["VICTORY_TEXTURE_FAVOR_REUSED"] + ",LevelsOnDemand:" + env["VICTORY_LEVELS_ON_DEMAND"] + ",TexKeep:" + (env.ContainsKey("VICTORY_TEXTURE_KEEP") ? env["VICTORY_TEXTURE_KEEP"] : "vram_keep") + ",RoomPct:" + env["VICTORY_TEXTURE_ROOM_PERCENT"] + ",StageMb:" + env["VICTORY_TEXTURE_STAGE_MB"]);
+            sb.AppendLine("TexChecks=FavReused:" + env["VICTORY_TEXTURE_FAVOR_REUSED"] + ",LevelsOnDemand:" + env["VICTORY_LEVELS_ON_DEMAND"] + ",TexKeep:" + (env.ContainsKey("VICTORY_TEXTURE_KEEP") ? env["VICTORY_TEXTURE_KEEP"] : "vram_keep") + ",RoomPct:" + env["VICTORY_TEXTURE_ROOM_PERCENT"] + ",StageMb:" + env["VICTORY_TEXTURE_STAGE_MB"] + ",StageMs:" + env["VICTORY_TEXTURE_STAGE_MS"] + ",EarlyMs:" + env["VICTORY_EARLY_TEXTURES_MS"]);
             sb.AppendLine("CpuThreads=Wide:" + env["VICTORY_WIDE_THREADS"] + ",Land:" + env["VICTORY_LAND_THREADS"] + ",Under:" + env["VICTORY_UNDER_THREADS"] + ",View:" + env["VICTORY_VIEW_THREADS"] + ",Pipe:" + env["VICTORY_PIPELINE_WORKERS"]);
-            sb.AppendLine("G7Checks=NoTexBudgetCap:" + (!env.ContainsKey("VICTORY_TEXTURE_BUDGET_MB")) + ",Relay:" + (env.ContainsKey("VICTORY_RELAY") ? env["VICTORY_RELAY"] : "auto") + ",RelayCopy:" + (env.ContainsKey("VICTORY_RELAY_COPY") ? env["VICTORY_RELAY_COPY"] : "0") + ",JoinParts:" + (env.ContainsKey("VICTORY_JOIN_PARTS") ? env["VICTORY_JOIN_PARTS"] : "0") + ",StoreBeside:" + (env.ContainsKey("VICTORY_STORE_BESIDE") ? env["VICTORY_STORE_BESIDE"] : "0") + ",GuardRest:" + (env.ContainsKey("VICTORY_GUARD_REST") ? env["VICTORY_GUARD_REST"] : "0") + ",FillTitle:" + (env.ContainsKey("VICTORY_FILL_TITLE") ? env["VICTORY_FILL_TITLE"] : "0") + ",IndirectRest:" + (env.ContainsKey("VICTORY_INDIRECT_REST") ? env["VICTORY_INDIRECT_REST"] : "1") + ",CardSteps:" + (env.ContainsKey("VICTORY_CARD_STEPS") ? env["VICTORY_CARD_STEPS"] : "0") + ",AsyncSubmit:" + env["VICTORY_ASYNC_SUBMIT"] + ",Inplace:" + env["VICTORY_INPLACE"] + ",Thin:" + env["VICTORY_THIN"] + ",KeyMapperOk:" + PcKeyMapper.VerifyBindings() + ",KeyBinds:" + PcKeyMapper.BindCount);
+            sb.AppendLine("G7Checks=NoTexBudgetCap:" + (!env.ContainsKey("VICTORY_TEXTURE_BUDGET_MB")) + ",Relay:" + (env.ContainsKey("VICTORY_RELAY") ? env["VICTORY_RELAY"] : "auto") + ",RelayCopy:" + (env.ContainsKey("VICTORY_RELAY_COPY") ? env["VICTORY_RELAY_COPY"] : "0") + ",JoinParts:" + (env.ContainsKey("VICTORY_JOIN_PARTS") ? env["VICTORY_JOIN_PARTS"] : "0") + ",StoreBeside:" + (env.ContainsKey("VICTORY_STORE_BESIDE") ? env["VICTORY_STORE_BESIDE"] : "0") + ",GuardRest:" + (env.ContainsKey("VICTORY_GUARD_REST") ? env["VICTORY_GUARD_REST"] : "0") + ",FillTitle:" + (env.ContainsKey("VICTORY_FILL_TITLE") ? env["VICTORY_FILL_TITLE"] : "0") + ",IndirectRest:" + (env.ContainsKey("VICTORY_INDIRECT_REST") ? env["VICTORY_INDIRECT_REST"] : "1") + ",CardSteps:" + (env.ContainsKey("VICTORY_CARD_STEPS") ? env["VICTORY_CARD_STEPS"] : "0") + ",LateWaitLists:" + (env.ContainsKey("VICTORY_LATE_WAIT_LISTS") ? env["VICTORY_LATE_WAIT_LISTS"] : "0") + ",HeapSyncEarly:" + (env.ContainsKey("VICTORY_HEAP_SYNC_EARLY") ? env["VICTORY_HEAP_SYNC_EARLY"] : "0") + ",AsyncSubmit:" + env["VICTORY_ASYNC_SUBMIT"] + ",Inplace:" + env["VICTORY_INPLACE"] + ",Thin:" + env["VICTORY_THIN"] + ",KeyMapperOk:" + PcKeyMapper.VerifyBindings() + ",KeyBinds:" + PcKeyMapper.BindCount);
             sb.AppendLine("WriteSites=" + (env.ContainsKey("VICTORY_WRITE_SITES") ? env["VICTORY_WRITE_SITES"] + " (exists=" + File.Exists(env["VICTORY_WRITE_SITES"]) + ")" : "none"));
             sb.AppendLine("EnvCount=" + env.Count);
             sb.AppendLine("Args=" + args);
