@@ -1,0 +1,50 @@
+======================================================================
+  SPEAKS DEVS — BUILD OTIMIZADA GTA VI PC (Build v11 / Engine v9)
+  Repositorio oficial: https://github.com/pedro04026566-alt/Speaks-Devs-GTA-VI
+======================================================================
+
+O QUE VEM NESTE PACOTE
+----------------------
+- SpeaksDevs.exe                  Launcher grafico Speaks Devs auto-adaptativo (zero dependencias)
+- Iniciar GTA 6 - Speaks Devs.bat Atalho rapido para abrir o launcher
+- jogar-direto-speaksdevs.bat     Inicializacao direta via linha de comando (sem UI)
+- victory-write-sites.txt         24 patches binarios de escritas redundantes (corta page faults)
+- engine\victory.exe              Camada D3D12 VIctory Engine v9 (com FrameGen 2x + GI dinamica)
+- engine\D3D12Core.dll            DirectX 12 Agility SDK (tambem em engine\D3D12\)
+- engine\rt_safe_extra_hashes.txt Filtro seguro de 1.090 shaders RT pesados
+- engine\rt_off_hashes.txt        Filtro alternativo de 1.034 shaders RT
+
+(Nota: Este pacote contem APENAS a engine, o launcher Speaks Devs e as
+ otimizacoes. Nao inclui arquivos do jogo, saves pessoais ou caches.)
+
+
+COMO INSTALAR E USAR
+--------------------
+1. Extraia TODO o conteudo deste ZIP dentro da pasta onde esta o seu
+   "game_scarlett_master.exe" (ou em uma subpasta dentro dela).
+2. Execute "SpeaksDevs.exe" (ou "Iniciar GTA 6 - Speaks Devs.bat").
+3. Na primeira abertura, o launcher Speaks Devs detecta automaticamente:
+   - Placa de video (AMD / NVIDIA / Intel) e VRAM exata
+   - Processador (nucleos fisicos e threads)
+   - Memoria RAM disponivel e espaco livre em disco
+   - Resolucao nativa e taxa de atualizacao (Hz) do seu monitor
+   ...e aplica o perfil ideal para o seu PC!
+4. Se o executavel do jogo nao aparecer automaticamente, clique em
+   "Procurar..." e selecione "game_scarlett_master.exe".
+5. Clique em "INICIAR GTA 6".
+
+
+CONTROLES E DICAS RAPIDAS
+-------------------------
+- Teclado/Mouse GTA PC ativo no launcher (16 atalhos, polling 2 ms).
+- F3 : Liga / desliga o HUD de FPS e VRAM na tela a qualquer momento.
+- F8 : Pausa / retoma a traducao de teclado para controles Xbox.
+- Menor delay de resposta: se preferir resposta mais imediata nos controles
+  no lugar de mais fluidez visual, desmarque "Gerador de Quadros 2x".
+- Trocou de placa/monitor? Clique em "Auto-Detectar PC" no topo do launcher.
+- Atualizacoes: clique no botao "GitHub" no rodape do launcher.
+
+----------------------------------------------------------------------
+Creditos e manutencao: Speaks Devs
+https://github.com/pedro04026566-alt/Speaks-Devs-GTA-VI
+----------------------------------------------------------------------

@@ -1,0 +1,20 @@
+# Arquivos do jogo (nunca subir para o GitHub)
+*.rpf
+*.xvd
+game_scarlett_master.exe
+XboxBvhBuilder.dll
+Bink2Scarlett.dll
+amd_fidelityfx_*.dll
+libHttpClient.GDK.dll
+XCurl.dll
+
+# Saves pessoais, caches e configuracoes locais
+victory-data/
+victory-cache*/
+victory-stream-cache/
+saves-backup-original/
+logs/
+launcher-config.json
+*.log
+*.dmp
+*.tmp
