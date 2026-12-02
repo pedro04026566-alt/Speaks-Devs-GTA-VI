@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal
-title Speaks Devs - GTA VI PC
+title Speaks Devs - GTA VI PC (Build v19)
 
 set "ROOT=%~dp0"
 set "ENGINE=%ROOT%engine\victory.exe"
@@ -15,14 +15,15 @@ if not exist "%GAME%" (
 )
 
 echo ======================================================================
-echo   SPEAKS DEVS - GTA VI PC (Build v12 / Engine v9)
+echo   SPEAKS DEVS - GTA VI PC (Build v19 / Motor 100%% PT-BR)
 echo ======================================================================
 
 if /i "%~1"=="--check" (
-    if exist "%ENGINE%" (echo [OK] Engine v9 : %ENGINE%) else (echo [ERRO] Engine nao encontrada: %ENGINE% & exit /b 1)
-    if exist "%LAUNCHER%" (echo [OK] Launcher  : %LAUNCHER%) else (echo [ERRO] Launcher nao encontrado: %LAUNCHER% & exit /b 1)
-    if exist "%ROOT%victory-write-sites.txt" (echo [OK] Patches   : %ROOT%victory-write-sites.txt) else (echo [AVISO] victory-write-sites.txt nao encontrado)
-    if exist "%GAME%" (echo [OK] Jogo      : %GAME%) else (echo [AVISO] Coloque esta pasta dentro da pasta do jogo contendo game_scarlett_master.exe)
+    if exist "%ENGINE%" (echo [OK] Engine v19 : %ENGINE%) else (echo [ERRO] Engine nao encontrada: %ENGINE% & exit /b 1)
+    if exist "%LAUNCHER%" (echo [OK] Launcher   : %LAUNCHER%) else (echo [ERRO] Launcher nao encontrado: %LAUNCHER% & exit /b 1)
+    if exist "%ROOT%engine\victory-write-sites.txt" (echo [OK] Patches    : %ROOT%engine\victory-write-sites.txt) else (echo [AVISO] engine\victory-write-sites.txt nao encontrado)
+    if exist "%ROOT%engine\speaks-opt-shaders.txt" (echo [OK] Shaders    : %ROOT%engine\speaks-opt-shaders.txt) else (echo [AVISO] engine\speaks-opt-shaders.txt nao encontrado)
+    if exist "%GAME%" (echo [OK] Jogo       : %GAME%) else (echo [AVISO] Coloque esta pasta dentro da pasta do jogo contendo game_scarlett_master.exe)
     echo Verificacao concluida. Nenhum jogo foi iniciado.
     exit /b 0
 )

@@ -12,13 +12,15 @@ if not exist "%CSC%" (
 )
 
 echo Compilando SpeaksDevs.exe (x64, WPF, zero dependencias)...
-"%CSC%" /nologo /target:winexe /platform:x64 /optimize+ /utf8output ^
+"%CSC%" /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /utf8output ^
     /out:"%OUT%" ^
     /r:System.dll ^
     /r:System.Core.dll ^
     /r:System.Xml.dll ^
     /r:System.Xaml.dll ^
     /r:System.Drawing.dll ^
+    /r:System.Management.dll ^
+    /r:System.Windows.Forms.dll ^
     /r:System.Runtime.Serialization.dll ^
     /r:System.Web.Extensions.dll ^
     /r:"%WPF%\WindowsBase.dll" ^

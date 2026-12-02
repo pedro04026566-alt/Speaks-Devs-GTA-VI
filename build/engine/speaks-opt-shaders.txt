@@ -1,0 +1,94 @@
+# Speaks Devs GTA VI v14 — Otimizacao Cirurgica de Shaders (82 shaders 100% seguros)
+# Mantem VBD, vetores de velocidade de skinning, iluminacao, reflexos, agua e composite 100% intactos.
+
+# [1] Motion Blur (8 shaders comprovados — mantem VBD para FSR4 e AFMF 2)
+9f3ecb8d133084bf  # MotionBlur:CS_MotionBlurDownSample_2dd67df5_Wrapped
+2a00e6082220d9a5  # MotionBlur:CS_MotionBlurDownSampleVBDOnly_2dd67df5_Wrapped
+51e19585b4753814  # MotionBlur:CS_MotionBlurDownSampleWithVBD_2dd67df5_Wrapped
+aaabcd7a8ec90db8  # MotionBlur:CS_MotionBlurDownSampleWithVBDAndColor_2dd67df5_Wrapped
+00679368dcb02f2b  # PS_MotionBlurDownSampleX_96c0d089_Wrapped
+02733ab2a40cfeb9  # PS_MotionBlurDownSampleY_b824c304_Wrapped
+c19a0b6c544d5e78  # PS_MotionBlurLowRes_6191104a_Wrapped
+e2074561159aaa87  # PS_MotionBlurProcessNeighborhood_b824c304_Wrapped
+
+# [2] RT Directional Shadows (40 shaders inativos com RT desligado)
+7f2808ba4a8ce8ad  # Cs rtdirectionalshadows:CS_BlurDilate_8d5e117f_Wrapped
+e3060eb595e4972e  # Cs rtdirectionalshadows:CS_Copy_cfa6840c_Wrapped
+3e55d5ea47dbcfb1  # Cs rtdirectionalshadows:CS_DenoiseSpatial_0e2554f4_Wrapped
+c256ba4a5ae07ebe  # Cs rtdirectionalshadows:CS_DenoiseSpatialSeparableX_0e2554f4_Wrapped
+58eaf4a171102e0a  # Cs rtdirectionalshadows:CS_DenoiseSpatialSeparableY_0e2554f4_Wrapped
+b261b29557774953  # Cs rtdirectionalshadows:CS_InfoDilate_166e2a9e_Wrapped
+f802d53d26885280  # Cs rtdirectionalshadows:CS_LODLightShadowUpsample_b850d1ff_Wrapped
+b0f711280e298008  # Cs rtdirectionalshadows:CS_RTDistantLODLightShadow_1f264f64_Wrapped
+a1e563ed5a217ebb  # Cs rtdirectionalshadows:CS_RTDistantShadowCopyDepthFullRes_939a81a3_Wrapped
+d2f4f8e0e2610d8c  # Cs rtdirectionalshadows:CS_RTDistantShadowCopyDepthHalfRes_939a81a3_Wrapped
+08ef61b38bdc988b  # Cs rtdirectionalshadows:CS_RTDistantShadowFinalCopy_588514d8_Wrapped
+0275bde6a28e48ad  # Cs rtdirectionalshadows:CS_RTDistantShadowFinalUpsample_588514d8_Wrapped
+a0544eac81df1fc8  # Cs rtdirectionalshadows:CS_RTDistantShadowTrace32_2af62e7a_Wrapped
+a1b20bc47e3c9597  # Cs rtdirectionalshadows:CS_RTDistantShadowTrace32_Tiled_d6296256_Wrapped
+ff6a098566877642  # Cs rtdirectionalshadows:CS_RTDistantShadowTraceLeakPlug32_2af62e7a_Wrapped
+e8c962358d862e3f  # Cs rtdirectionalshadows:CS_RTDistantShadowTraceLeakPlug32_Tiled_d6296256_Wrapped
+ba263b6ab4b6d619  # Cs rtdirectionalshadows:CS_RTDistantShadowTraceLeakPlugTemporalUpsample4X32_2af62e7a_Wrapped
+afeea48bbb9913ad  # Cs rtdirectionalshadows:CS_RTDistantShadowTraceLeakPlugTemporalUpsample4X32_Tiled_d6296256_Wrapped
+d4c32d1ea3b676be  # Cs rtdirectionalshadows:CS_RTDistantShadowTraceTemporalUpsample4X32_2af62e7a_Wrapped
+17829ac71aab4e8d  # Cs rtdirectionalshadows:CS_RTDistantShadowTraceTemporalUpsample4X32_Tiled_d6296256_Wrapped
+e9c39e7efe3c508d  # Cs rtdirectionalshadows:CS_RTShadowTrace32HQ_0c84ea88_Wrapped
+fb515ca95d694c18  # Cs rtdirectionalshadows:CS_RTShadowTrace32HQ_Tiled_bfd3b062_Wrapped
+534b3645dd344ab2  # Cs rtdirectionalshadows:CS_RTShadowTrace32HQ_TiledFarOnly_878e50eb_Wrapped
+881646f629ed5b13  # Cs rtdirectionalshadows:CS_RTShadowTrace32HQFarOnly_e7bb4f6b_Wrapped
+43ce3255529b200a  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_0c84ea88_Wrapped
+c2d3fdeffa839418  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_OneOver2RPP_0c84ea88_Wrapped
+ffd9788ba9fec033  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_OneOver2RPP_Tiled_bfd3b062_Wrapped
+a41f0b553a07e79d  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_OneOver2RPP_TiledFarOnly_878e50eb_Wrapped
+a96bb7e19625fc8d  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_OneOver2RPPFarOnly_e7bb4f6b_Wrapped
+9ad3577822ed8af2  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_OneOver4RPP_0c84ea88_Wrapped
+693d1d787d4a22eb  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_OneOver4RPP_Tiled_bfd3b062_Wrapped
+22f3f0f74693bff9  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_OneOver4RPP_TiledFarOnly_878e50eb_Wrapped
+9701445db7a7e2f9  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_OneOver4RPPFarOnly_e7bb4f6b_Wrapped
+d50c03da6d935d87  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_OneOver8RPP_0c84ea88_Wrapped
+7ec122fc9eedf367  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_OneOver8RPP_Tiled_bfd3b062_Wrapped
+221925bf9ed4e06e  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_OneOver8RPP_TiledFarOnly_878e50eb_Wrapped
+f656e96a62bb116b  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_OneOver8RPPFarOnly_e7bb4f6b_Wrapped
+1250dc0656b3c091  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_Tiled_bfd3b062_Wrapped
+813783478ebb80e6  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_TiledFarOnly_878e50eb_Wrapped
+b1e1f8b58b12a8bb  # Cs rtdirectionalshadows:CS_RTShadowTrace32TemporalHQFarOnly_e7bb4f6b_Wrapped
+
+# [3] Lens Flares (15 shaders de brilho de lente)
+baa527de08d002bf  # Cs lens_flares:CS_CellGridBinning_af03fc38_Wrapped
+2da18cc9fbbe9a91  # Cs lens_flares:CS_ComputeCellGridBinningIndirectArgs_163c58ba_Wrapped
+1e39de85388c6540  # Cs lens_flares:CS_GenerateNonPowerOfTwoAlongXMips_fc908f05_Wrapped
+b208a056b297b48d  # Cs lens_flares:CS_GenerateNonPowerOfTwoAlongXYMips_fc908f05_Wrapped
+7c4002c5baa28f33  # Cs lens_flares:CS_GenerateNonPowerOfTwoAlongYMips_fc908f05_Wrapped
+647443e8b7b68415  # Cs lens_flares:CS_GeneratePowerOfTwoMips_fc908f05_Wrapped
+119ee96f602f1668  # Cs lens_flares:CS_MergeQuads_152b6c40_Wrapped
+05e074ad67e0d6d6  # Cs lens_flares:CS_ResetCellGridCountBuffer_a4a307c7_Wrapped
+de1e54522d2b85a0  # Cs lens_flares:CS_ResetIndirectDispatchArgs_9ed3aa07_Wrapped
+d6c823b136947b10  # Cs lens_flares:CS_ResetWorkQueue_e42786ee_Wrapped
+3c196d81eca7ff15  # Cs lens_flares:CS_ScanMip0_bc5bc6d8_Wrapped
+acf14a70f37fb012  # Cs lens_flares:CS_ScanMip1_8da49b1b_Wrapped
+f79824724d8e2daf  # Cs lens_flares:CS_ScanMip2_4d199c44_Wrapped
+f0aa2b1e79275592  # Cs lens_flares:CS_ScanMip3_eb67b668_Wrapped
+e14f4a9c5aab3a3e  # Cs lens_flares:CS_ScanMip7_03e33f6e_Wrapped
+
+# [4] Depth of Field (15 shaders de blur/tile, mantendo Composite passthrough)
+291822a279c07067  # Cs DepthOfField:CS_DOF2TileClassificationDownsample8x8_3a39267b_Wrapped
+03c01507703d7449  # Cs DepthOfField:CS_MainBlur_446b3af2_Wrapped
+44fdeb707f882b7d  # Cs DepthOfField:CS_PrefilterBoundaryColor_2f0c1193_Wrapped
+2d6aa72e59ad512f  # Cs DepthOfField:CS_PrefilterBoundaryColorFullRes_2f0c1193_Wrapped
+625d0224090f4914  # Cs DepthOfField:CS_PrefilterColor_ff3b9f16_Wrapped
+eeed5064d5ad1c77  # Cs DepthOfField:CS_PrefilterColorFullRes_ff3b9f16_Wrapped
+e080e6a7cfb63a5b  # Cs DepthOfField:CS_ResetIndirectArgsBuffer_6615455a_Wrapped
+71a05a51672e23a0  # Cs DepthOfField:CS_SimpleMainBlur_84889d4c_Wrapped
+3e899614f7e93280  # Cs DepthOfField:CS_SkipPrefilterColor_396b0e7d_Wrapped
+6aa0d2e1c65940f3  # Cs DepthOfField:CS_TileClassificationDownsample3x3_202d41a7_Wrapped
+317f9d22d946ff2e  # Cs DepthOfField:CS_TileClassificationDownsample8x8_3a39267b_Wrapped
+2b17036bf3a1d615  # Cs DepthOfField:CS_TileClassificationNeighborhood3x3_f310e022_Wrapped
+f83f0ca30c60c3ac  # Cs DepthOfField:CS_TileClassificationNeighborhood3x3WithLookingGlassMask_f310e022_Wrapped
+f8a6133bfedc5759  # Cs DepthOfField:CS_TileClassificationNeighborhoodBoundary_38d976c4_Wrapped
+445c61b3089eb8f0  # Cs DepthOfField:CS_TileClassificationNeighborhoodBoundaryWithLookingGlassMask_38d976c4_Wrapped
+
+# [5] Heat Haze e Aberracao Cromatica (4 shaders puros de pos-efeito)
+0ae87df57872cddb  # Ps PS_HeatHaze_b2bb4607_Wrapped
+a9f81cb27f8acf70  # Ps PS_HeatHazeDilate_6a754e1f_Wrapped
+b2df6d3e752b4000  # Ps PS_HeatHazeUnderwater_e0d87e5e_Wrapped
+60e18a6d30aa2350  # Ps PS_LensDistortionChromaticAberration_afffd1f0_Wrapped

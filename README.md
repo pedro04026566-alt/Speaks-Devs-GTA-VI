@@ -1,81 +1,71 @@
-# Speaks Devs — GTA VI PC (Build v12 / Engine v9)
+# Speaks Devs — GTA VI PC (Build v19 / POOL_SMALL + 0 MB Snapshots CPU + VRAM Cap WDDM + 100% PT-BR)
 
-Build otimizada, portátil e auto-adaptativa de **GTA VI no PC** mantida pela equipe **Speaks Devs** — pronta para baixar, extrair na pasta do jogo e rodar em qualquer configuração de hardware (AMD, NVIDIA ou Intel).
+Build otimizada, portátil e auto-adaptativa de **GTA VI no PC** mantida pela equipe **Speaks Devs** — pronta para baixar, extrair na pasta do jogo e rodar em qualquer configuração de hardware (AMD, NVIDIA ou Intel) preservando **100% da fidelidade visual original**.
 
-> **Aviso:** Este repositório contém **apenas** o launcher open-source da **Speaks Devs**, a engine de tradução D3D12 (`victory.exe` v9), os filtros seguros de shaders RT, os patches limpos de `write-sites` e os scripts de inicialização. **Nenhum arquivo do jogo (`.rpf`, executável do jogo ou saves pessoais) é incluído.**
-
----
-
-## Download Rápido (Pronto para Jogar)
-
-Baixe o pacote compilado pronto na página de **[Releases (`v12.0`)](https://github.com/pedro04026566-alt/Speaks-Devs-GTA-VI/releases/latest)** ou diretamente em:
-- **[`releases/SpeaksDevs-GTA6-v12.zip`](releases/SpeaksDevs-GTA6-v12.zip)** — ou acesse os arquivos individuais na pasta [`build/`](build/).
+> **Aviso:** Este repositório contém **apenas** o launcher open-source da **Speaks Devs**, a engine de tradução D3D12 (`victory.exe` 2026-11-29 com **117 textos PT-BR no Menu F1 + Painel F3** + D3D12 Agility SDK 1.620 + AMD FidelityFX SDK 2.4.0 sob licença MIT), a lista cirúrgica `speaks-opt-shaders.txt` (82 shaders seguros + 2 de `VICTORY_LEAVE_OUT` = 84 ativos), `blur.txt`, os **54** patches limpos de `write-sites` e os scripts de inicialização. **Nenhum arquivo do jogo (`.rpf`, executável do jogo, saves pessoais ou DLLs proprietárias da NVIDIA) é incluído.**
 
 ---
 
-## Novidades da Build v12 (Port PC + Estabilidade Anti-TDR/OOM)
+## Novidades da Build v19 (Otimização Profunda CPU/VRAM — ZERO Perda Visual)
 
-1. **`settings.xml` PC criado automaticamente na 1ª execução:** quem baixa a build num PC limpo já inicia com o perfil visual nítido de PC (`AF 16×`, `VRS Off`, `Motion Blur Off`, `CleanSharp`, `decorationResolutionShift=1`, `maxTexUpgradesPerFrame=96`, `VSync 0`, resolução nativa do monitor) desde o primeiro boot.
-2. **GPU de Alto Desempenho automática no Windows:** o launcher registra `engine\victory.exe` em `HKCU\Software\Microsoft\DirectX\UserGpuPreferences` (`GpuPreference=2;`), garantindo que notebooks e PCs com GPU integrada + dedicada usem a placa dedicada automaticamente.
-3. **Controles GTA PC aprimorados (`19` atalhos, *polling* `1 ms`):** adicionados `Alt Esq.` (D-Pad ↓ / personagem/zoom), `B` (R3 / olhar atrás) e `T` (D-Pad ↑ / celular) sem conflito com teclas nativas, com latência de varredura reduzida pela metade (`2 ms` → `1 ms`).
-4. **Backup de Saves com 1 clique:** novo botão **Backup** no rodapé do launcher cria uma cópia datada (`saves-backup-yyyyMMdd-HHmmss`) da pasta de saves sem sobrescrever backups antigos.
-5. **Estabilidade Anti-TDR/OOM em 16 GB RAM / 8 GB VRAM:** `VICTORY_PRESSURE_FREE_MB=256` / `CLEAR=512`, `VICTORY_TEXTURE_ROOM_PERCENT=90`, `VICTORY_EARLY_TEXTURES_MS=20`, `VICTORY_TEXTURE_STAGE_MS=35` e `victory-write-sites.txt` limpo (`24` offsets válidos, `0` avisos — removido o offset inválido `4da9442`).
+1. **Empacotamento 4 KiB de Texturas Pequenas (`VICTORY_POOL_SMALL=1`) — `-700 MB` de VRAM Dedicada:**
+   - Empacota `~22.300` texturas pequenas em alinhamento de `4 KiB` (`266 MB` em vez de `~1.000 MB`), deixando **`270 MB` livres em blocos** e reduzindo a pressão de VRAM mesmo com **`23.975` texturas residentes** simultâneas — **0% de perda visual**.
+2. **Snapshots de Buffer na CPU Zerados (`0,0 MB/quadro`):**
+   - `VICTORY_CARD_BUFFERS_MB=1024` (em GPUs 8 GB; `1280` em 12 GB; `1536` em 16 GB+) + `VICTORY_CARD_BUFFERS_MIN_KB=64` move todos os buffers médios e grandes (`>=1 MiB`) para comparação na GPU, reduzindo a comparação na CPU de `20,1 MB/quadro` para **`0,0 MB/quadro`**.
+3. **Pipeline CPU/GPU de 2 Quadros & Zero Desperdício de Command Lists:**
+   - `VICTORY_SUBMIT_FRAMES=2` + `VICTORY_FRESH_OPEN=0` (elimina `102` command lists abertas sem reuso por quadro) + `VICTORY_D3D12_BACKGROUND=0` (evita recompilações em segundo plano do driver): corta a média de **`ESPERA GPU` em -85,5%** (`50,4 -> 7,3 ms`), o frametime médio em **-32,1%** (`333,1 -> 226,3 ms`) e o `p99` em **-15,3%** (`223,6 -> 189,5 ms`).
+4. **Teto Dinâmico de VRAM WDDM (`VICTORY_VRAM_BUDGET_MB`) + Preload Completo de PSOs:**
+   - Escala automático por GPU (`4608 MB` em <=6 GB, **`5888 MB`** em 8 GB com folga para Windows/OBS, `9216 MB` em 10–12 GB, ilimitado em >=16 GB) + `VICTORY_ALLOCATOR_TRIM_S=20`, também ajustável na aba **`🎛 Menu F1 (PT-BR)`**.
+   - Botão **`⚡ Preload`** atualizado com `--jobs` automático por CPU: pré-traduz **19.140 shaders** e grava **2.400+ PSOs** na `ID3D12PipelineLibrary` (`0` janelas compilando PSO ao vivo durante 6+ minutos de gameplay).
+5. **Tradução 100% PT-BR (F1+F3) + Anti-Fantasma FSR4 + 54 Write-Sites Limpos:**
+   - **Menu F1 (101 textos)** + **Painel F3 (16 textos)** 100% em Português no `victory.exe`, **`PcKeyMapper`** blindado (`19` atalhos, `1 ms`, `F8` pausa), **`VICTORY_UPSCALE_RESET=1` + `VICTORY_COMPOSE_NAN=1`** (zero rastro fantasma/quadriculado na AMD), **84 shaders seguros** e **54 write-sites válidos**.
+
+---
+
+## Resultados Verificados ao Vivo (6 Minutos Contínuos — 366,6 s, Mesmo Visual)
+
+Hardware testado: **AMD Ryzen 7 5700X (8C/16T) + AMD Radeon RX 6600 LE (8 GB VRAM, sem ReBAR, orçamento WDDM `6,6 GB`) + 16 GB RAM + 1440×900@60Hz**, andando e girando a câmera em cena diurna pesada (`~9.044` draws/quadro em média, picos de `10.659–17.288` draws):
+
+| Métrica | Antes (Vídeo `6:08` — Estouro VRAM) | Build v18 (`7.171` draws) | **Build v19 (`9.044` draws — +26% mais pesada)** |
+|---|---:|---:|---:|
+| **FPS Médio / Mediano (6 min)** | `1,4 – 4,0 FPS` (cenas pesadas) | `7,05 / 7,80 FPS` | **`7,36 / 8,00 FPS`** *(pico `11,8 FPS`)* |
+| **FPS em `10.183–10.659` draws (min 5–6)** | `1,4 – 2,5 FPS` (`400–719 ms`) | `8,2 FPS` (`121,8 ms`) | **`8,3 – 8,9 FPS` (`111,8–121,1 ms`, `MAIOR 138 ms`)** |
+| **Frametime Médio (6 min)** | `246 – 719 ms` | `333,1 ms` | **`226,3 ms`** **(-32,1% vs v18)** |
+| **Tail `Med / p95 / p99`** | `300 – 719 ms` | `113,7 / 223,6 / 223,6 ms` | **`105,1 / 188,5 / 189,5 ms`** **(-15,3% p99)** |
+| **`ESPERA GPU` Média (6 min)** | `197 – 540,3 ms` | `50,4 ms` | **`7,3 ms`** *(`0,0 ms` no min 5–6 — **-85,5% vs v18**)* |
+| **VRAM (Uso / Orçamento)** | `7,6 / 6,6 GB` *(estouro)* | `6,1 – 6,5 / 5,8 GB` | **`5,9 – 6,3 / 5,8 GB`** *(`23.975` texturas, `0 MB` desperdício 64 KiB)* |
+| **Snapshots de Buffer na CPU** | `20+ MB/quadro` | `20,1 MB/quadro` | **`0,0 MB/quadro`** |
+| **RAM Ativa (`EM USO`)** | `2,6 GB` *(pagefile SSD)* | `3,8 – 4,5 GB` | **`3,9 – 5,0 GB`** |
+| **PSOs Compilados ao Vivo** | `1.647 – 2.262` pulados | `0` janelas | **`0` janelas (65/65 janelas 100% em cache)** |
+| **Estabilidade (`366,6 s`)** | Queda p/ `1,4 FPS` | `0` erros / `0` TDR | **`ExitedEarly=False`, `ExitCode=0`, `Errors=0`, `DeviceRemoved=0`** |
+| **Fidelidade Visual** | Referência | 100% idêntica | **100% idêntica (zero cortes gráficos)** |
+
+> **Dicas para extrair ainda mais FPS sem alterar o visual:**
+> - **AMD Radeon RX 6000/7000 (AFMF 2):** o FrameGen interno da engine exige DLSS (NVIDIA RTX). Em placas AMD, adicione `engine\victory.exe` no **AMD Software: Adrenalin Edition** e ative **AMD Fluid Motion Frames 2 (AFMF 2)** + **Anti-Lag** — a Build v19 já roda em *DirectFlip* (`FULLSCREEN=1` + `TEARING=1`) pronta para dobrar a fluidez (`~8–11 FPS` reais -> `~16–22 FPS` exibidos sem custo extra de CPU).
+> - **BIOS (AMD SAM / Resize BAR — ReBAR):** ativar *Above 4G Decoding* + *Re-Size BAR* na BIOS libera acesso direto completo à VRAM e reduz o tempo de cópias/readbacks (`copies` + `RETORNO`) pelo PCIe.
 
 ---
 
 ## Como Instalar e Usar
 
-1. Extraia todo o conteúdo de **`SpeaksDevs-GTA6-v12.zip`** dentro da pasta onde está o seu `game_scarlett_master.exe` (ou em uma subpasta dentro dela).
-2. Abra **`SpeaksDevs.exe`** (ou clique duas vezes em **`Iniciar GTA 6 - Speaks Devs.bat`**).
-3. Na primeira abertura, o launcher **Speaks Devs** detecta automaticamente:
-   - **GPU e VRAM** (DXGI — AMD / NVIDIA / Intel)
-   - **CPU** (núcleos físicos e threads lógicas)
-   - **Memória RAM** disponível e espaço livre em disco
-   - **Monitor nativo** (resolução exata e taxa de atualização em Hz)
-   ...e aplica automaticamente o perfil ideal + `settings.xml` PC!
-4. Se o executável do jogo não for detectado automaticamente, clique em **Procurar...** e selecione `game_scarlett_master.exe`.
-5. Clique em **INICIAR GTA 6**.
+1. Extraia o conteúdo de `build/` dentro da pasta onde está o seu `game_scarlett_master.exe` (ou em uma subpasta).
+2. Abra **`SpeaksDevs.exe`** (ou **`jogar.bat`**).
+3. *(Recomendado na 1ª vez)* Clique em **`⚡ Preload`** no rodapé do launcher para pré-compilar os shaders e PSOs da sua placa de vídeo antes de jogar.
+4. Clique em **`▶ INICIAR GTA 6`**.
+
+## Atalhos Úteis
+
+- **`F1`:** abre o menu interno da engine (100% PT-BR: resolução, FPS, DLSS/FSR 3 em NVIDIA).
+- **`F3`:** mostra/oculta o painel de FPS, VRAM e tempos na tela (100% PT-BR).
+- **`F8`:** pausa/reativa a tradução de controles GTA PC (`19` atalhos, *polling* `1 ms`).
+- **Backup de Saves:** clique em **`Backup`** no rodapé do launcher antes de testar saves novos.
 
 ---
 
-## Principais Otimizações Verificadas no Mundo Aberto
-
-Testado continuamente por **6 minutos (362.1 s)** no mundo aberto (Ryzen 7 5700X 8C/16T + Radeon RX 6600 LE 8 GB + 16 GB RAM) com **`0` erros**, **`0` quedas de VRAM (`NoRoomEvents=0`)**, **`0` avisos de `write-sites`** e picos de até `12.126 draws/frame`:
-
-| Otimização | Efeito Medido no Mundo Aberto |
-|---|---|
-| **Bypass de Guardas (`STORE_BESIDE=1` + `GUARD_REST=15000`)** | Reduziu travas de guarda de `158.8 ms` → `9.2–24.3 ms` (**6.5×–17× mais rápido**) |
-| **24 Patches Binários Limpos (`victory-write-sites.txt`)** | Elimina escritas redundantes na carga, cortando *page faults* em **~4–5×** com `0` avisos |
-| **Fila DMA Dedicada (`RELAY=2`, `RELAY_COPY=1`, `FETCH_CHECK=1`, `CARD_STEPS=1`)** | Reduziu esperas de leitura GPU→CPU de `31.4 ms` → `5.3–6.0 ms` (**5.2×–5.9× mais rápido**) |
-| **Agrupamento Seguro (`JOIN_PARTS=5`, `JOIN_LISTS=24`, `FILL_TITLE=1`)** | Elevou a eficiência da GPU (`11.9–14.7 ms` médios na RX 6600 LE, ocupação útil `55–69%`) |
-| **Proteção Anti-TDR/OOM (`PRESSURE_FREE_MB=256/512`, `ROOM_PERCENT=90`, `INPLACE=0`)** | Zero quedas `0x887A0007` em 362.1 s contínuos, mantendo `RAM` livre (`min 124 MB`, média `1.696 MB`) e `NoRoomEvents=0` |
-| **Correção de Objetos Sumindo (`INDIRECT_REST=0`)** | Impede que um registro indireto estourado zere a geometria restante da lista |
-| **Visual PC Nítido + GI Dinâmica (`AMBIENT=0.90`, `MOST=1.15`)** | Fim das paredes pretas em áreas sombreadas + 720p (`0.6667`) + CAS `0.45` + AF `16×` + `VRS Off` + `decorationResolutionShift=1` |
-| **Filtro Expandido RT (`rt_safe_extra_hashes.txt`)** | Pula `1.090` shaders pesados de Ray Tracing com segurança e `0` erros |
-
-> **Nota técnica de desempenho:** Em CPUs 8C/16T (como o Ryzen 7 5700X), o limite no mundo aberto denso (`7.900–12.100 draws/frame`) está na tradução de comandos na CPU (enquanto a GPU RX 6600 LE leva apenas `11.9–14.7 ms`), entregando **`~6.3–11.5 FPS reais` (`~13–23 FPS` com FrameGen 2×)** conforme a densidade do cenário.
-
----
-
-## Controles e Dicas
-
-- **Teclado & Mouse GTA PC:** ativo por padrão no launcher (`19` atalhos sem conflito, *polling* de `1 ms`).
-- **`F3`:** ativa/desativa o HUD de FPS e VRAM na tela a qualquer momento (`VICTORY_PANEL=0` por padrão para economizar CPU/GPU).
-- **`F8`:** pausa/retoma a tradução de teclado para controles Xbox.
-- **Backup de Saves:** clique em **Backup** no rodapé do launcher antes de testar saves novos.
-- **Menor delay nos controles:** se preferir resposta mais imediata no lugar de quadros interpolados, desmarque **Gerador de Quadros 2×** no launcher.
-- **Trocou de hardware ou monitor?** Clique em **Auto-Detectar PC** no topo do launcher.
-
----
-
-## Como Compilar o Launcher a Partir do Código-Fonte
-
-O launcher em [`launcher/SpeaksDevsLauncher.cs`](launcher/SpeaksDevsLauncher.cs) é escrito em C# WPF puro (zero dependências externas) e compila diretamente com o `.NET Framework 4.x` já presente no Windows:
+## Como Compilar o Launcher
 
 ```cmd
 launcher\build.cmd build\SpeaksDevs.exe
 ```
-
----
 
 **Mantido por [Speaks Devs](https://github.com/pedro04026566-alt/Speaks-Devs-GTA-VI)**

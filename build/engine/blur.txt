@@ -1,0 +1,17 @@
+# Blur desligado (2026-11-28, pedido do usuario: "desative o blur tbm se tiver"): pipelines deixados de fora com
+# VICTORY_LEAVE_OUT_FILE. Hashes e nomes: logs\shaders-lista-20261128.txt (victory translate --list), coluna #.
+# Desfoque de movimento apenas.
+# 2026-11-29: de volta aos 8 (como na v1.0.19), com o blur LIGADO no settings.xml do jogo. Desligar o blur pelo jogo
+# (motionBlur=false) para de calcular o movimento da tela (passes VBD) e o FSR/DLSS esticam tudo (item 33).
+# Motion blur e proibido (memoria do projeto): nunca religar estes passes, nem por teste.
+
+# Motion blur (desfoque de movimento)
+9f3ecb8d133084bf  # MotionBlur:CS_MotionBlurDownSample_2dd67df5_Wrapped
+2a00e6082220d9a5  # MotionBlur:CS_MotionBlurDownSampleVBDOnly_2dd67df5_Wrapped
+51e19585b4753814  # MotionBlur:CS_MotionBlurDownSampleWithVBD_2dd67df5_Wrapped
+aaabcd7a8ec90db8  # MotionBlur:CS_MotionBlurDownSampleWithVBDAndColor_2dd67df5_Wrapped
+00679368dcb02f2b  # PS_MotionBlurDownSampleX_96c0d089_Wrapped
+02733ab2a40cfeb9  # PS_MotionBlurDownSampleY_b824c304_Wrapped
+c19a0b6c544d5e78  # PS_MotionBlurLowRes_6191104a_Wrapped
+e2074561159aaa87  # PS_MotionBlurProcessNeighborhood_b824c304_Wrapped
+# A profundidade de campo (DepthOfField:*) fica: o usuario pediu so o de movimento.
